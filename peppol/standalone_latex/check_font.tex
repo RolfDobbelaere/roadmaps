@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{fontspec}
+\begin{document}
+\noindent
+To find the exact font name that XeLaTeX recognizes, uncomment one line below and compile:
+
+% \setmainfont{Open Sans}
+% \setmainfont{OpenSans}  
+% \setmainfont{Open Sans Regular}
+% \setmainfont{OpenSans-Regular}
+
+If none work, check the font files in C:\Windows\Fonts\ and use:
+% \setmainfont[Path=C:/Windows/Fonts/,Extension=.ttf]{OpenSans-Regular}
+
+Test text: The quick brown fox jumps over the lazy dog.
+\end{document}
+

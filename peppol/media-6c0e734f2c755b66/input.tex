@@ -1,0 +1,935 @@
+%%
+% Copyright (c) 2017 - 2021, Pascal Wagler;
+% Copyright (c) 2014 - 2021, John MacFarlane
+%
+% All rights reserved.
+%
+% Redistribution and use in source and binary forms, with or without
+% modification, are permitted provided that the following conditions
+% are met:
+%
+% - Redistributions of source code must retain the above copyright
+% notice, this list of conditions and the following disclaimer.
+%
+% - Redistributions in binary form must reproduce the above copyright
+% notice, this list of conditions and the following disclaimer in the
+% documentation and/or other materials provided with the distribution.
+%
+% - Neither the name of John MacFarlane nor the names of other
+% contributors may be used to endorse or promote products derived
+% from this software without specific prior written permission.
+%
+% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+% "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+% LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+% FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+% COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+% INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+% BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+% LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+% LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+% ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+% POSSIBILITY OF SUCH DAMAGE.
+%%
+
+%%
+% This is the Eisvogel pandoc LaTeX template.
+%
+% For usage information and examples visit the official GitHub page:
+% https://github.com/Wandmalfarbe/pandoc-latex-template
+%%
+
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames*,x11names*,table}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  english,
+  paper=a4,
+  ,captions=tableheading
+]{scrartcl}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+  \ifxetex
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{KaiTi}
+  \fi
+  \ifluatex
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{KaiTi}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\definecolor{default-linkcolor}{HTML}{A50000}
+\definecolor{default-filecolor}{HTML}{A50000}
+\definecolor{default-citecolor}{HTML}{4077C0}
+\definecolor{default-urlcolor}{HTML}{4077C0}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={Peppol Phase 4 Integration},
+  pdfauthor={Montova},
+  pdflang={en},
+  pdfsubject={Proposal},
+  pdfkeywords={Peppol, Phase4, Montova, Tickstar, Integration, AP, SMP},
+  hidelinks,
+  breaklinks=true,
+  pdfcreator={LaTeX via pandoc with the Eisvogel template}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[left=2cm,right=2cm,top=3cm,bottom=2cm]{geometry}
+\usepackage{listings}
+\newcommand{\passthrough}[1]{#1}
+\lstset{defaultdialect=[5.3]Lua}
+\lstset{defaultdialect=[x86masm]Assembler}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+% add backlinks to footnote references, cf. https://tex.stackexchange.com/questions/302266/make-footnote-clickable-both-ways
+\usepackage{footnotebackref}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+% Make use of float-package and set default placement for figures to H.
+% The option H means 'PUT IT HERE' (as  opposed to the standard h option which means 'You may put it here if you like').
+\usepackage{float}
+\floatplacement{figure}{H}
+
+\ifxetex
+    % See issue https://github.com/reutenauer/polyglossia/issues/127
+  \renewcommand*\familydefault{\sfdefault}
+    % Load polyglossia as late as possible: uses bidi with RTL langages (e.g. Hebrew, Arabic)
+  \usepackage{polyglossia}
+  \setmainlanguage[]{}
+\else
+  \usepackage[main=english]{babel}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\fi
+\ifluatex
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+
+\title{Peppol Phase 4 Integration}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Montova Platform integration with Peppol using Phase4}
+\author{Montova}
+\date{coach: rolf.dobbelaere@brain2.com}
+
+
+
+%%
+%% added
+%%
+
+%
+% language specification
+%
+% If no language is specified, use English as the default main document language.
+%
+
+
+\usepackage[pages=all]{background}
+
+%
+% for the background color of the title page
+%
+\usepackage{pagecolor}
+\usepackage{afterpage}
+\usepackage{tikz}
+
+%
+% break urls
+%
+\PassOptionsToPackage{hyphens}{url}
+
+%
+% When using babel or polyglossia with biblatex, loading csquotes is recommended
+% to ensure that quoted texts are typeset according to the rules of your main language.
+%
+\usepackage{csquotes}
+
+%
+% captions
+%
+\definecolor{caption-color}{HTML}{777777}
+\usepackage[font={stretch=1.2}, textfont={color=caption-color}, position=top, skip=4mm, labelfont=bf, singlelinecheck=false, justification=raggedright]{caption}
+\setcapindent{0em}
+
+%
+% blockquote
+%
+\definecolor{blockquote-border}{RGB}{221,221,221}
+\definecolor{blockquote-text}{RGB}{119,119,119}
+\usepackage{mdframed}
+\newmdenv[rightline=false,bottomline=false,topline=false,linewidth=3pt,linecolor=blockquote-border,skipabove=\parskip]{customblockquote}
+\renewenvironment{quote}{\begin{customblockquote}\list{}{\rightmargin=0em\leftmargin=0em}%
+\item\relax\color{blockquote-text}\ignorespaces}{\unskip\unskip\endlist\end{customblockquote}}
+
+%
+% Source Sans Pro as the de­fault font fam­ily
+% Source Code Pro for monospace text
+%
+% 'default' option sets the default
+% font family to Source Sans Pro, not \sfdefault.
+%
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+    \usepackage[default]{sourcesanspro}
+  \usepackage{sourcecodepro}
+  \else % if not pdftex
+    \usepackage[default]{sourcesanspro}
+  \usepackage{sourcecodepro}
+
+  % XeLaTeX specific adjustments for straight quotes: https://tex.stackexchange.com/a/354887
+  % This issue is already fixed (see https://github.com/silkeh/latex-sourcecodepro/pull/5) but the
+  % fix is still unreleased.
+  % TODO: Remove this workaround when the new version of sourcecodepro is released on CTAN.
+  \ifxetex
+    \makeatletter
+    \defaultfontfeatures[\ttfamily]
+      { Numbers   = \sourcecodepro@figurestyle,
+        Scale     = \SourceCodePro@scale,
+        Extension = .otf }
+    \setmonofont
+      [ UprightFont    = *-\sourcecodepro@regstyle,
+        ItalicFont     = *-\sourcecodepro@regstyle It,
+        BoldFont       = *-\sourcecodepro@boldstyle,
+        BoldItalicFont = *-\sourcecodepro@boldstyle It ]
+      {SourceCodePro}
+    \makeatother
+  \fi
+  \fi
+
+%
+% heading color
+%
+\definecolor{heading-color}{RGB}{40,40,40}
+\addtokomafont{section}{\color{heading-color}}
+% When using the classes report, scrreprt, book,
+% scrbook or memoir, uncomment the following line.
+%\addtokomafont{chapter}{\color{heading-color}}
+
+%
+% variables for title, author and date
+%
+\usepackage{titling}
+\title{Peppol Phase 4 Integration}
+\author{Montova}
+\date{coach: rolf.dobbelaere@brain2.com}
+
+%
+% tables
+%
+
+\definecolor{table-row-color}{HTML}{F5F5F5}
+\definecolor{table-rule-color}{HTML}{999999}
+
+%\arrayrulecolor{black!40}
+\arrayrulecolor{table-rule-color}     % color of \toprule, \midrule, \bottomrule
+\setlength\heavyrulewidth{0.3ex}      % thickness of \toprule, \bottomrule
+\renewcommand{\arraystretch}{1.3}     % spacing (padding)
+
+
+%
+% remove paragraph indention
+%
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+
+% Tighter spacing for lists to avoid excessive gaps between bullets
+\usepackage{enumitem}
+% Tighten list vertical spacing without changing left margins
+\setlist[itemize]{itemsep=2pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\setlist[description]{itemsep=2pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+
+%
+%
+% Listings
+%
+%
+
+
+%
+% general listing colors
+%
+\definecolor{listing-background}{HTML}{F7F7F7}
+\definecolor{listing-rule}{HTML}{B3B2B3}
+\definecolor{listing-numbers}{HTML}{B3B2B3}
+\definecolor{listing-text-color}{HTML}{000000}
+\definecolor{listing-keyword}{HTML}{435489}
+\definecolor{listing-keyword-2}{HTML}{1284CA} % additional keywords
+\definecolor{listing-keyword-3}{HTML}{9137CB} % additional keywords
+\definecolor{listing-identifier}{HTML}{435489}
+\definecolor{listing-string}{HTML}{00999A}
+\definecolor{listing-comment}{HTML}{8E8E8E}
+
+\lstdefinestyle{eisvogel_listing_style}{
+  language         = java,
+  numbers          = left,
+  xleftmargin      = 2.7em,
+  framexleftmargin = 2.5em,
+  backgroundcolor  = \color{listing-background},
+  basicstyle       = \color{listing-text-color}\linespread{1.0}\small\ttfamily{},
+  breaklines       = true,
+  frame            = single,
+  framesep         = 0.19em,
+  rulecolor        = \color{listing-rule},
+  frameround       = ffff,
+  tabsize          = 4,
+  numberstyle      = \color{listing-numbers},
+  aboveskip        = 1.0em,
+  belowskip        = 0.1em,
+  abovecaptionskip = 0em,
+  belowcaptionskip = 1.0em,
+  keywordstyle     = {\color{listing-keyword}\bfseries},
+  keywordstyle     = {[2]\color{listing-keyword-2}\bfseries},
+  keywordstyle     = {[3]\color{listing-keyword-3}\bfseries\itshape},
+  sensitive        = true,
+  identifierstyle  = \color{listing-identifier},
+  commentstyle     = \color{listing-comment},
+  stringstyle      = \color{listing-string},
+  showstringspaces = false,
+  escapeinside     = {/*@}{@*/}, % Allow LaTeX inside these special comments
+  literate         =
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {à}{{\`a}}1 {è}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+  {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+  {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+  {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+  {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+  {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+  {œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
+  {ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
+  {€}{{\EUR}}1 {£}{{\pounds}}1 {«}{{\guillemotleft}}1
+  {»}{{\guillemotright}}1 {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1
+  {…}{{\ldots}}1 {≥}{{>=}}1 {≤}{{<=}}1 {„}{{\glqq}}1 {“}{{\grqq}}1
+  {”}{{''}}1
+}
+\lstset{style=eisvogel_listing_style}
+
+%
+% Java (Java SE 12, 2019-06-22)
+%
+\lstdefinelanguage{Java}{
+  morekeywords={
+    % normal keywords (without data types)
+    abstract,assert,break,case,catch,class,continue,default,
+    do,else,enum,exports,extends,final,finally,for,if,implements,
+    import,instanceof,interface,module,native,new,package,private,
+    protected,public,requires,return,static,strictfp,super,switch,
+    synchronized,this,throw,throws,transient,try,volatile,while,
+    % var is an identifier
+    var
+  },
+  morekeywords={[2] % data types
+    % primitive data types
+    boolean,byte,char,double,float,int,long,short,
+    % String
+    String,
+    % primitive wrapper types
+    Boolean,Byte,Character,Double,Float,Integer,Long,Short
+    % number types
+    Number,AtomicInteger,AtomicLong,BigDecimal,BigInteger,DoubleAccumulator,DoubleAdder,LongAccumulator,LongAdder,Short,
+    % other
+    Object,Void,void
+  },
+  morekeywords={[3] % literals
+    % reserved words for literal values
+    null,true,false,
+  },
+  sensitive,
+  morecomment  = [l]//,
+  morecomment  = [s]{/*}{*/},
+  morecomment  = [s]{/**}{*/},
+  morestring   = [b]",
+  morestring   = [b]',
+}
+
+\lstdefinelanguage{XML}{
+  morestring      = [b]",
+  moredelim       = [s][\bfseries\color{listing-keyword}]{<}{\ },
+  moredelim       = [s][\bfseries\color{listing-keyword}]{</}{>},
+  moredelim       = [l][\bfseries\color{listing-keyword}]{/>},
+  moredelim       = [l][\bfseries\color{listing-keyword}]{>},
+  morecomment     = [s]{<?}{?>},
+  morecomment     = [s]{<!--}{-->},
+  commentstyle    = \color{listing-comment},
+  stringstyle     = \color{listing-string},
+  identifierstyle = \color{listing-identifier}
+}
+
+%
+% header and footer
+%
+
+%%
+%% end added
+%%
+
+\begin{document}
+
+%%
+%% begin titlepage
+%%
+
+%% begin titlepage
+\begin{titlepage}
+
+% Use full-page background image
+\newgeometry{top=0cm, right=0cm, bottom=0cm, left=0cm}
+\tikz[remember picture,overlay] \node[inner sep=0pt] 
+  at (current page.center){%
+    \includegraphics[width=\paperwidth,height=\paperheight]{backgrounds/Montova\_doc\_cover.png}
+};
+
+% ---------- Absolute positioned elements ----------
+\begin{tikzpicture}[remember picture, overlay]
+
+% ==========================================
+% 2. MAIN TITLE + SUBTITLE (right half of page, white text)
+% ==========================================
+\node[anchor=east] at ([shift={(-1.8cm,-1cm)}]current page.east) {
+    \begin{minipage}{20cm}
+        {\color{white}\fontsize{34}{38}\selectfont \textbf{Peppol Phase
+4 Integration}}\\[0.8em]
+        {\color{white}\fontsize{20}{24}\selectfont Montova Platform
+integration with Peppol using Phase4}
+    \end{minipage}
+};
+
+% ==========================================
+% 3. SHORT PROJECT DESCRIPTION (under subtitle)
+% ==========================================
+\node[anchor=west] at ([shift={(1.8cm,-3.5cm)}]current page.west) {
+    \begin{minipage}{17cm}
+        {\fontsize{12}{16}\selectfont\itshape
+        This project implements the Peppol Phase 4 integration for
+        Montova, replacing Tickstar dependencies and enabling full
+        AP/SMP lifecycle management within Montova.
+        }
+    \end{minipage}
+};
+
+% ==========================================
+% 4. CONTACT DETAILS (bottom-right)
+% ==========================================
+\node[anchor=south east] at ([shift={(0.1cm,1.8cm)}]current page.south east) {
+    \begin{minipage}{7.5cm}
+        {\fontsize{11}{13}\selectfont
+        \textbf{Rolf Dobbelaere}\\
+        Developer\\
+        Brainsquare\\[0.3em]
+        rolf.dobbelaere@brain2.com\\
+        M \, +32\,489\,29\,65\,81
+        }
+    \end{minipage}
+};
+
+\end{tikzpicture}
+
+\restoregeometry
+\end{titlepage}
+%% end titlepage
+
+
+%%
+%% end titlepage
+%%
+
+\backgroundsetup{
+scale=1,
+color=black,
+opacity=0.4,
+angle=0,
+contents={%
+  \includegraphics[width=\paperwidth,height=\paperheight]{backgrounds/Montova\_doc\_MainBg.png}
+  }%
+}
+
+
+
+\section{Peppol Phase 4}\label{peppol-phase-4}
+
+\subsection{Montova Platform
+Integration}\label{montova-platform-integration}
+
+This project implements Peppol Phase 4 integration for Montova, enabling
+a full migration from Tickstar and providing end-to-end AP/SMP
+functionality.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Contact}\label{contact}
+
+Rolf Dobbelaere\\
+Development \& Product Team, Montova\\
+rolf.dobbelaere@brain2.com\\
++32 (0)489 29 65 81
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Contents}\label{contents}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \hyperref[introduction]{Introduction}\\
+\item
+  \hyperref[goals]{Goals}\\
+\item
+  \hyperref[project-description]{Project Description}\\
+\item
+  \hyperref[prerequisites]{Prerequisites}\\
+\item
+  \hyperref[team]{Team}\\
+\item
+  \hyperref[pricing-overview-lead-time]{Pricing Overview \& Lead Time}\\
+\item
+  \hyperref[fixed-price-estimate]{Fixed Price Estimate}\\
+\item
+  \hyperref[project-execution-lead-time]{Project Execution}\\
+\item
+  \hyperref[terms-conditions]{Terms \& Conditions}\\
+\item
+  \hyperref[your-montova-contact]{Your Montova Contact}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Introduction}\label{introduction}
+
+The objective of this project is to integrate Peppol Phase 4
+functionality into the Montova Platform, replacing Tickstar, and
+enabling a fully testable, end-to-end AP/SMP process for Peppol document
+exchange.
+
+\section{Goals}\label{goals}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Implement Montova Peppol AP/SMP integration using Phase4\\
+\item
+  Establish testable proof-of-concepts for document exchange and
+  reporting\\
+\item
+  Define Montova Peppol configuration model and lifecycle mapping\\
+\item
+  Migrate customers from Tickstar to Montova Phase4\\
+\item
+  Validate official Peppol Test Network compliance
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Project Description}\label{project-description}
+
+\subsection{Phase 1 — Analysis}\label{phase-1-analysis}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 2 days\\
+\item
+  \textbf{Milestone:} Analysis Completed\\
+\item
+  \textbf{Deliverable:} “Current Peppol Architecture Assessment”
+  document
+\end{itemize}
+
+\textbf{Includes:}\\
+- Analysis of Tickstar-based flows: - Inventory of Peppol integrations\\
+- Document of all current mappings Montova CSN to Tickstar\\
+- Documentation of outbound/inbound lifecycles\\
+- Can be grouped together if common lifecycles exist (which is to be
+expected) - Documentation of maintenance processes concerning Tickstar.
+- This will help us identify early a possible functionality gap
+
+\textbf{Responsible team:}\\
+- Implementation Team
+
+\subsection{Phase 2 — SMP Setup}\label{phase-2-smp-setup}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 7 days\\
+\item
+  \textbf{Milestone:} SMP running in DEV\\
+\item
+  \textbf{Component:} phoss-smp
+\end{itemize}
+
+\textbf{Deliverables:}
+
+\begin{itemize}
+\tightlist
+\item
+  Install phoss-smp in DEV\\
+\item
+  Configure DB, persistence, certificates\\
+\item
+  Publish test participants and link SML\\
+\item
+  Document SMP API endpoints\\
+\item
+  Validate metadata for invoices/orders
+\end{itemize}
+
+\textbf{Testability:}
+
+\begin{itemize}
+\tightlist
+\item
+  SMP UI and REST API reachable\\
+\item
+  Participant metadata visible\\
+\item
+  SML lookup resolves
+\end{itemize}
+
+\textbf{Responsible team:}\\
+- Development Team - Infrastructure Team
+
+\subsection{Phase 3 — Access Point
+Setup}\label{phase-3-access-point-setup}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 7 days\\
+\item
+  \textbf{Milestone:} Montova Peppol AP operational in DEV\\
+\item
+  \textbf{Component:} Phase4 embedded in Montova Spring Boot
+\end{itemize}
+
+\textbf{Deliverables:}\\
+- Add Phase4 as Montova AP module\\
+- Configure AS4 endpoints and certificates\\
+- Enable SMP/SML integration\\
+- Logging, correlation IDs, monitoring\\
+- Deploy in Montova DEV
+
+\textbf{Testability:}\\
+- AS4 test endpoint responds\\
+- Health checks OK\\
+- Outbound SMP lookups resolve\\
+- Sample AS4 test messages reach Phase4
+
+\textbf{Responsible team:}\\
+- Development Team - Infrastructure Team
+
+\subsection{Phase 4 — Standalone Peppol
+POC}\label{phase-4-standalone-peppol-poc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 8 days\\
+\item
+  \textbf{Milestone:} Working standalone AP sending/receiving Peppol
+  documents
+\end{itemize}
+
+\textbf{Includes:}\\
+- Send/receive UBL Invoice (BIS Billing 3.0)\\
+- Validate structure, signing, receipts\\
+- Store payloads locally\\
+- Demonstrate roundtrip
+
+\textbf{Testability:}\\
+- Documents successfully sent and received\\
+- Evidence logged\\
+- AS4 receipts verified
+
+\subsection{Phase 5 — Peppol Reporting
+POC}\label{phase-5-peppol-reporting-poc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 5 days\\
+\item
+  \textbf{Milestone:} Reporting engine functional
+\end{itemize}
+
+\textbf{Includes:}\\
+- Store evidence in DB\\
+- Generate Peppol Report Documents\\
+- Deliver report to Montova or external systems
+
+\textbf{Testability:}\\
+- Evidence stored correctly\\
+- Reports generated and delivered\\
+- POC visible in logging and monitoring
+
+\subsection{Phase 6 — Architecture Alignment \& Configuration
+Model}\label{phase-6-architecture-alignment-configuration-model}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 3 days\\
+\item
+  \textbf{Milestone:} Configuration model defined
+\end{itemize}
+
+\textbf{Deliverables:}\\
+- MCC/Broker/SMP configuration model\\
+- Participant \textless-\textgreater{} CSN mapping\\
+- Document Type \textless-\textgreater{} Montova Message Category\\
+- Lifecycle mapping (Outbound and Inbound)\\
+- Mockups for MyMontova UI
+
+\textbf{Testability:}\\
+- Configuration structures accepted\\
+- Lifecycle diagrams approved\\
+- Mockup screens validated
+
+\subsection{Phase 7 — Full Integration: Broker \textless-\textgreater{}
+AP \textless-\textgreater{}
+SMP}\label{phase-7-full-integration-broker---ap---smp}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 10 days\\
+\item
+  \textbf{Milestone:} Phase4 fully integrated in DEV
+\end{itemize}
+
+\textbf{Deliverables:}\\
+- Outbound: Broker -\textgreater{} Queue -\textgreater{} Phase4
+-\textgreater{} AS4\\
+- Inbound: Phase4 -\textgreater{} Queue -\textgreater{} Broker\\
+- MCC mapping and receipts lifecycle\\
+- UI/MCC configuration extensions
+
+\textbf{Testability:}\\
+- End-to-end outbound and inbound flows\\
+- Receipts appear in monitoring\\
+- Message history with Peppol events
+
+\subsection{Phase 8 — Install in ACC}\label{phase-8-install-in-acc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Milestone:} First internal environment using full Montova
+  AP/SMP\\
+\item
+  \textbf{Deliverables:} Deploy AP + SMP + Platform integration in ACC\\
+\item
+  Reconfigure low-complexity customers
+\end{itemize}
+
+\subsection{Phase 9 — Install in STG}\label{phase-9-install-in-stg}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Deliverables:} Deploy AP + SMP + Platform integration in STG\\
+\item
+  Reconfigure low-complexity customers
+\end{itemize}
+
+\subsection{Phase 10 — Official Peppol Test Network
+Validation}\label{phase-10-official-peppol-test-network-validation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 5 days\\
+\item
+  \textbf{Milestone:} Test certification passed
+\end{itemize}
+
+\textbf{Includes tests for:} BIS Billing 3.0, BIS Ordering, response
+flows, AS4 evidence, error scenarios
+
+\textbf{Testability:}\\
+- All test flows accepted\\
+- Logs validated\\
+- Test partner confirms compliance
+
+\subsection{Phase 11 — Go-Live
+Preparation}\label{phase-11-go-live-preparation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Milestone:} Platform deployed in PROD (no migrations yet)\\
+\item
+  \textbf{Deliverables:} Install AP + SMP + integration in PROD,
+  validate connectivity
+\end{itemize}
+
+\subsection{Phase 12 — Migration Phase 1: Low
+Complexity}\label{phase-12-migration-phase-1-low-complexity}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} 5 days\\
+\item
+  \textbf{Milestone:} First customer on Montova Peppol AP\\
+\item
+  \textbf{Deliverables:} Switch routing Tickstar -\textgreater{} Phase4,
+  validate documents, monitor stability 48h
+\end{itemize}
+
+\subsection{Phase 13 — Migration Phase 2+: Medium and High
+Complexity}\label{phase-13-migration-phase-2-medium-and-high-complexity}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duration:} Weeks 9–12 depending on complexity\\
+\item
+  \textbf{Milestones:} All customers migrated, Tickstar cost eliminated,
+  decommission plan ready
+\end{itemize}
+
+\textbf{Testability:} Each customer validated, monitoring green,
+successful Tickstar elimination
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Prerequisites}\label{prerequisites}
+
+\begin{itemize}
+\tightlist
+\item
+  DEV, ACC, STG, PROD environments available\\
+\item
+  Montova Team availability for configuration and testing\\
+\item
+  Customer coordination for migration
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Team}\label{team}
+
+\subsection{Rolf Dobbelaere}\label{rolf-dobbelaere}
+
+Development \& Product Team
+
+Lead architect for Peppol integration, expert in Montova message
+lifecycle, Phase4, and AS4 standards
+
+\subsection{Boudewijn Callens}\label{boudewijn-callens}
+
+Senior Software Engineer
+
+Specialist in solution architecture, integration flows, and
+configuration modeling
+
+\subsection{Wim Vanhooff}\label{wim-vanhooff}
+
+Product Development
+
+Support for testing, reporting, and monitoring frameworks
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Pricing Overview \& Lead
+Time}\label{pricing-overview-lead-time}
+
+\subsection{Time Estimates}\label{time-estimates}
+
+\subsection{Work Item Man-days
+Consultant}\label{work-item-man-days-consultant}
+
+Goals 1 \& 2 10 Dheeraj Ayati\\
+Goals 1 \& 2 5 Boudewijn Callens\\
+Goals 3 \& 4 2 Dheeraj Ayati\\
+Goals 3 \& 4 8 Boudewijn Callens
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Fixed Price Estimate}\label{fixed-price-estimate}
+
+The client agrees to pay a fixed fee of €XX.XXX (VAT excl.) for the
+complete scope described.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Project Execution (Lead
+Time)}\label{project-execution-lead-time}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Start:} 01/01/2026\\
+\item
+  \textbf{Finish:} 31/03/2026
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Terms \& Conditions}\label{terms-conditions}
+
+This proposal is valid until December 25th, 2025.\\
+Contact sales@montova.com for approval or questions.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Your Montova Contact}\label{your-montova-contact}
+
+Rolf Dobbelaere\\
+Development \& Product Team\\
+rolf.dobbelaere@brain2.com\\
++32 (0)489 29 65 81
+
+\end{document}

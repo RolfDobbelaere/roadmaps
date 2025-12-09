@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage[pages=all]{background}
+
+% Font setup - Open Sans
+% Open Sans may not be installed system-wide. Options:
+% 1. Install Open Sans from Google Fonts: https://fonts.google.com/specimen/Open+Sans
+%    After installation, use: \setmainfont{Open Sans}
+% 2. If installed in user fonts, try: \setmainfont{OpenSans} (no space)
+% 3. Load from specific path if you have the .ttf files:
+%    \setmainfont[Path=path/to/fonts/,Extension=.ttf]{OpenSans-Regular}
+
+% For now, using Calibri as a similar sans-serif fallback
+% Replace with Open Sans once installed, or uncomment one of the options above
+\setmainfont{Calibri}
+% \setmainfont{Open Sans}  % Uncomment this after installing Open Sans
+
+% Page setup
+\geometry{left=2cm,right=2cm,top=3cm,bottom=2cm}
+
+% Colors
+\definecolor{montova-blue}{HTML}{2980b8}
+\definecolor{heading-color}{RGB}{40,40,40}
+
+% List spacing
+\setlist[itemize]{itemsep=0pt,topsep=0.5ex,parsep=0pt,partopsep=0pt,leftmargin=*}
+\setlist[enumerate]{itemsep=0pt,topsep=0.5ex,parsep=0pt,partopsep=0pt,leftmargin=*}
+
+% Paragraph spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=montova-blue,
+    urlcolor=montova-blue,
+    citecolor=montova-blue,
+    pdftitle={Peppol Phase 4 Integration Proposal},
+    pdfauthor={Montova},
+    pdfsubject={Project Proposal}
+}
+
+% Title formatting
+\newcommand{\sectiontitle}[1]{%
+    \vspace{1em}
+    \textcolor{heading-color}{\Large\bfseries #1}
+    \vspace{0.5em}
+}
+
+\newcommand{\phasetitle}[1]{%
+    \vspace{0.8em}
+    \textcolor{montova-blue}{\large\bfseries #1}
+    \vspace{0.3em}
+}
+
+\begin{document}
+
+% Title Page (mirroring the Eisvogel2 layout with background)
+\begin{titlepage}
+
+% Full-bleed background image
+\newgeometry{top=0cm, right=0cm, bottom=0cm, left=0cm}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center){%
+    \includegraphics[width=\paperwidth,height=\paperheight]{backgrounds/Montova_doc_cover.png}};
+
+  % Main title + subtitle (right half, white)
+  \node[anchor=east] at ([shift={(-1.8cm,-1cm)}]current page.east) {
+    \begin{minipage}{20cm}
+      {\color{white}\fontsize{34}{38}\selectfont \textbf{Peppol Phase 4 Integration}}\\[0.8em]
+      {\color{white}\fontsize{20}{24}\selectfont Montova Platform integration with Peppol using Phase4}
+    \end{minipage}
+  };
+
+  % Short project description
+  \node[anchor=west] at ([shift={(1.8cm,-3.5cm)}]current page.west) {
+    \begin{minipage}{17cm}
+      {\fontsize{12}{16}\selectfont\itshape
+      This project implements the Peppol Phase 4 integration for Montova, replacing Tickstar dependencies and enabling full AP/SMP lifecycle management within Montova.
+      }
+    \end{minipage}
+  };
+
+  % Contact details (bottom-right)
+  \node[anchor=south east] at ([shift={(0.1cm,1.8cm)}]current page.south east) {
+    \begin{minipage}{7.5cm}
+      {\fontsize{11}{13}\selectfont
+      \textbf{Rolf Dobbelaere}\\
+      Development \& Product Team, Montova\\[0.3em]
+      rolf.dobbelaere@brain2.com\\
+      M \, +32\,489\,29\,65\,81
+      }
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+\restoregeometry
+\end{titlepage}
+\newpage
+
+% Background for subsequent pages
+\backgroundsetup{
+  scale=1,
+  color=black,
+  opacity=0.4,
+  angle=0,
+  contents={\includegraphics[width=\paperwidth,height=\paperheight]{backgrounds/Montova_doc_MainBg.png}}
+}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==========================================
+% 1. EXECUTIVE SUMMARY
+% ==========================================
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+
+This proposal outlines the implementation of Peppol Phase 4 integration for the Montova Platform, replacing the current Tickstar dependency and enabling full Access Point (AP) and Service Metadata Publisher (SMP) lifecycle management within Montova. The project will establish a fully testable, end-to-end AP/SMP process for Peppol document exchange, ensuring compliance with official Peppol standards while eliminating external dependencies and reducing operational costs.
+
+The roadmap covers 13 phases over approximately 3 months (January to March 2026), with delivery planned for end of Q1 2026. This implementation will enable Montova to migrate all customers from Tickstar to the integrated Phase4 solution, providing better control, improved reliability, and cost reduction.
+
+\newpage
+
+% ==========================================
+% 2. PROJECT OBJECTIVES
+% ==========================================
+\section*{Project Objectives}
+\addcontentsline{toc}{section}{Project Objectives}
+
+The core objectives of this project are:
+
+\begin{itemize}
+    \item \textbf{Compliance:} Ensure full compliance with Peppol Phase 4 standards and official Test Network validation
+    \item \textbf{Automation:} Enable fully automated AP/SMP lifecycle management within Montova
+    \item \textbf{Cost Reduction:} Eliminate Tickstar dependencies and associated costs
+    \item \textbf{Improved Reliability:} Gain full control over Peppol infrastructure and reduce external dependencies
+    \item \textbf{Better Partner Integrations:} Establish robust, testable proof-of-concepts for document exchange and reporting
+    \item \textbf{Configuration Management:} Define and implement Montova Peppol configuration model and lifecycle mapping
+\end{itemize}
+
+\newpage
+
+% ==========================================
+% 3. SCOPE OVERVIEW
+% ==========================================
+\section*{Scope Overview}
+\addcontentsline{toc}{section}{Scope Overview}
+
+\subsection*{Included in Scope}
+
+\begin{itemize}
+    \item \textbf{Main Features/Modules:}
+    \begin{itemize}
+        \item Phase4 Access Point (AP) integration embedded in Montova Spring Boot
+        \item phoss-smp Service Metadata Publisher setup and configuration
+        \item Full outbound and inbound document lifecycle management
+        \item Peppol reporting engine with evidence storage
+        \item Configuration model for MCC/Broker/SMP integration
+        \item Participant and document type mapping to Montova CSN
+    \end{itemize}
+    
+    \item \textbf{Integrations:}
+    \begin{itemize}
+        \item Phase4 library integration with Montova platform
+        \item SMP/SML integration for participant lookup
+        \item AS4 endpoint configuration and certificate management
+        \item Queue-based message routing (Broker $\leftrightarrow$ Phase4)
+        \item MyMontova UI configuration extensions
+    \end{itemize}
+    
+    \item \textbf{Environments:}
+    \begin{itemize}
+        \item DEV, ACC, STG, and PROD deployment
+        \item Official Peppol Test Network validation
+    \end{itemize}
+    
+    \item \textbf{Migration:}
+    \begin{itemize}
+        \item Complete migration of all customers from Tickstar to Montova Phase4
+        \item Tickstar decommissioning plan
+    \end{itemize}
+\end{itemize}
+
+\subsection*{Exclusions}
+
+\begin{itemize}
+    \item Customer-specific customizations beyond standard Peppol flows
+    \item Integration with non-Peppol document exchange protocols
+    \item Legacy Tickstar system maintenance (post-migration)
+\end{itemize}
+
+\newpage
+
+% ==========================================
+% 4. PHASED TIMELINE
+% ==========================================
+\section*{Phased Timeline}
+\addcontentsline{toc}{section}{Phased Timeline}
+
+\phasetitle{Phase 1: Analysis}
+\textbf{Duration:} 2 days\\
+\textbf{Start:} Week 1\\
+\textbf{Milestone:} Analysis Completed\\
+\textbf{Deliverable:} ``Current Peppol Architecture Assessment'' document
+
+\textbf{Includes:}
+\begin{itemize}
+    \item Analysis of Tickstar-based flows
+    \item Inventory of Peppol integrations
+    \item Documentation of all current mappings Montova CSN to Tickstar
+    \item Documentation of outbound/inbound lifecycles (grouped if common lifecycles exist)
+    \item Documentation of maintenance processes concerning Tickstar
+\end{itemize}
+
+\textbf{Responsible Team:} Implementation Team
+
+\phasetitle{Phase 2: SMP Setup}
+\textbf{Duration:} 7 days\\
+\textbf{Start:} Week 1-2\\
+\textbf{Milestone:} SMP running in DEV\\
+\textbf{Component:} phoss-smp
+
+\textbf{Deliverables:}
+\begin{itemize}
+    \item Install phoss-smp in DEV
+    \item Configure DB, persistence, certificates
+    \item Publish test participants and link SML
+    \item Document SMP API endpoints
+    \item Validate metadata for invoices/orders
+\end{itemize}
+
+\textbf{Testability:}
+\begin{itemize}
+    \item SMP UI and REST API reachable
+    \item Participant metadata visible
+    \item SML lookup resolves
+\end{itemize}
+
+\textbf{Responsible Team:} Development Team, Infrastructure Team
+
+\phasetitle{Phase 3: Access Point Setup}
+\textbf{Duration:} 7 days\\
+\textbf{Start:} Week 2-3\\
+\textbf{Milestone:} Montova Peppol AP operational in DEV\\
+\textbf{Component:} Phase4 embedded in Montova Spring Boot
+
+\textbf{Deliverables:}
+\begin{itemize}
+    \item Add Phase4 as Montova AP module
+    \item Configure AS4 endpoints and certificates
+    \item Enable SMP/SML integration
+    \item Logging, correlation IDs, monitoring
+    \item Deploy in Montova DEV
+\end{itemize}
+
+\textbf{Testability:}
+\begin{itemize}
+    \item AS4 test endpoint responds
+    \item Health checks OK
+    \item Outbound SMP lookups resolve
+    \item Sample AS4 test messages reach Phase4
+\end{itemize}
+
+\textbf{Responsible Team:} Development Team, Infrastructure Team
+
+\phasetitle{Phase 4: Standalone Peppol POC}
+\textbf{Duration:} 8 days\\
+\textbf{Start:} Week 3-4\\
+\textbf{Milestone:} Working standalone AP sending/receiving Peppol documents
+
+\textbf{Includes:}
+\begin{itemize}
+    \item Send/receive UBL Invoice (BIS Billing 3.0)
+    \item Validate structure, signing, receipts
+    \item Store payloads locally
+    \item Demonstrate roundtrip
+\end{itemize}
+
+\textbf{Testability:}
+\begin{itemize}
+    \item Documents successfully sent and received
+    \item Evidence logged
+    \item AS4 receipts verified
+\end{itemize}
+
+\phasetitle{Phase 5: Peppol Reporting POC}
+\textbf{Duration:} 5 days\\
+\textbf{Start:} Week 4-5\\
+\textbf{Milestone:} Reporting engine functional
+
+\textbf{Includes:}
+\begin{itemize}
+    \item Store evidence in DB
+    \item Generate Peppol Report Documents
+    \item Deliver report to Montova or external systems
+\end{itemize}
+
+\textbf{Testability:}
+\begin{itemize}
+    \item Evidence stored correctly
+    \item Reports generated and delivered
+    \item POC visible in logging and monitoring
+\end{itemize}
+
+\phasetitle{Phase 6: Architecture Alignment \& Configuration Model}
+\textbf{Duration:} 3 days\\
+\textbf{Start:} Week 5\\
+\textbf{Milestone:} Configuration model defined
+
+\textbf{Deliverables:}
+\begin{itemize}
+    \item MCC/Broker/SMP configuration model
+    \item Participant $\leftrightarrow$ CSN mapping
+    \item Document Type $\leftrightarrow$ Montova Message Category
+    \item Lifecycle mapping (Outbound and Inbound)
+    \item Mockups for MyMontova UI
+\end{itemize}
+
+\textbf{Testability:}
+\begin{itemize}
+    \item Configuration structures accepted
+    \item Lifecycle diagrams approved
+    \item Mockup screens validated
+\end{itemize}
+
+\phasetitle{Phase 7: Full Integration: Broker $\leftrightarrow$ AP $\leftrightarrow$ SMP}
+\textbf{Duration:} 10 days\\
+\textbf{Start:} Week 5-7\\
+\textbf{Milestone:} Phase4 fully integrated in DEV
+
+\textbf{Deliverables:}
+\begin{itemize}
+    \item Outbound: Broker $\rightarrow$ Queue $\rightarrow$ Phase4 $\rightarrow$ AS4
+    \item Inbound: Phase4 $\rightarrow$ Queue $\rightarrow$ Broker
+    \item MCC mapping and receipts lifecycle
+    \item UI/MCC configuration extensions
+\end{itemize}
+
+\textbf{Testability:}
+\begin{itemize}
+    \item End-to-end outbound and inbound flows
+    \item Receipts appear in monitoring
+    \item Message history with Peppol events
+\end{itemize}
+
+\phasetitle{Phase 8: Install in ACC}
+\textbf{Start:} Week 7\\
+\textbf{Milestone:} First internal environment using full Montova AP/SMP
+
+\textbf{Deliverables:}
+\begin{itemize}
+    \item Deploy AP + SMP + Platform integration in ACC
+    \item Reconfigure low-complexity customers
+\end{itemize}
+
+\phasetitle{Phase 9: Install in STG}
+\textbf{Start:} Week 8\\
+\textbf{Deliverables:}
+\begin{itemize}
+    \item Deploy AP + SMP + Platform integration in STG
+    \item Reconfigure low-complexity customers
+\end{itemize}
+
+\phasetitle{Phase 10: Official Peppol Test Network Validation}
+\textbf{Duration:} 5 days\\
+\textbf{Start:} Week 8-9\\
+\textbf{Milestone:} Test certification passed
+
+\textbf{Includes tests for:} BIS Billing 3.0, BIS Ordering, response flows, AS4 evidence, error scenarios
+
+\textbf{Testability:}
+\begin{itemize}
+    \item All test flows accepted
+    \item Logs validated
+    \item Test partner confirms compliance
+\end{itemize}
+
+\phasetitle{Phase 11: Go-Live Preparation}
+\textbf{Start:} Week 9\\
+\textbf{Milestone:} Platform deployed in PROD (no migrations yet)
+
+\textbf{Deliverables:} Install AP + SMP + integration in PROD, validate connectivity
+
+\phasetitle{Phase 12: Migration Phase 1: Low Complexity}
+\textbf{Duration:} 5 days\\
+\textbf{Start:} Week 9-10\\
+\textbf{Milestone:} First customer on Montova Peppol AP
+
+\textbf{Deliverables:} Switch routing Tickstar $\rightarrow$ Phase4, validate documents, monitor stability 48h
+
+\phasetitle{Phase 13: Migration Phase 2+: Medium and High Complexity}
+\textbf{Duration:} Weeks 9-12 depending on complexity\\
+\textbf{Start:} Week 10\\
+\textbf{Milestones:} All customers migrated, Tickstar cost eliminated, decommission plan ready
+
+\textbf{Testability:} Each customer validated, monitoring green, successful Tickstar elimination
+
+\newpage
+
+% ==========================================
+% 5. ESTIMATES (EFFORT + DURATION)
+% ==========================================
+\section*{Estimates (Effort + Duration)}
+\addcontentsline{toc}{section}{Estimates (Effort + Duration)}
+
+\subsection*{Time Estimates}
+
+\begin{longtable}{p{8cm}cc}
+\toprule
+\textbf{Work Item} & \textbf{Man-days} & \textbf{Consultant} \\
+\midrule
+Goals 1 \& 2 & 10 & Dheeraj Ayati \\
+Goals 1 \& 2 & 5 & Boudewijn Callens \\
+Goals 3 \& 4 & 2 & Dheeraj Ayati \\
+Goals 3 \& 4 & 8 & Boudewijn Callens \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Phase Duration Summary}
+
+\begin{longtable}{p{10cm}c}
+\toprule
+\textbf{Phase} & \textbf{Duration (days)} \\
+\midrule
+Phase 1: Analysis & 2 \\
+Phase 2: SMP Setup & 7 \\
+Phase 3: Access Point Setup & 7 \\
+Phase 4: Standalone Peppol POC & 8 \\
+Phase 5: Peppol Reporting POC & 5 \\
+Phase 6: Architecture Alignment \& Configuration Model & 3 \\
+Phase 7: Full Integration & 10 \\
+Phase 8: Install in ACC & TBD \\
+Phase 9: Install in STG & TBD \\
+Phase 10: Official Peppol Test Network Validation & 5 \\
+Phase 11: Go-Live Preparation & TBD \\
+Phase 12: Migration Phase 1 & 5 \\
+Phase 13: Migration Phase 2+ & Variable (weeks 9-12) \\
+\midrule
+\textbf{Total Estimated Duration} & \textbf{$\sim$3 months} \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Team Members Needed}
+
+\begin{itemize}
+    \item \textbf{Rolf Dobbelaere} -- Lead architect for Peppol integration, expert in Montova message lifecycle, Phase4, and AS4 standards
+    \item \textbf{Boudewijn Callens} -- Senior Software Engineer, specialist in solution architecture, integration flows, and configuration modeling
+    \item \textbf{Wim Vanhooff} -- Product Development, support for testing, reporting, and monitoring frameworks
+    \item \textbf{Dheeraj Ayati} -- Consultant (as per estimates)
+    \item \textbf{Infrastructure Team} -- Support for deployment and environment setup
+\end{itemize}
+
+\subsection*{Timeline}
+
+\begin{itemize}
+    \item \textbf{Earliest Start Date:} January 1, 2026
+    \item \textbf{Expected Delivery Date:} March 31, 2026
+    \item \textbf{Total Duration:} Approximately 3 months (13 weeks)
+\end{itemize}
+
+\newpage
+
+% ==========================================
+% 6. DEPENDENCIES + RISKS
+% ==========================================
+\section*{Dependencies + Risks}
+\addcontentsline{toc}{section}{Dependencies + Risks}
+
+\subsection*{Dependencies}
+
+\begin{itemize}
+    \item \textbf{External Providers:}
+    \begin{itemize}
+        \item Peppol Test Network availability for Phase 10 validation
+        \item Certificate authorities for AS4/SMP certificates
+        \item SML (Service Metadata Locator) service availability
+    \end{itemize}
+    
+    \item \textbf{Internal Dependencies:}
+    \begin{itemize}
+        \item DEV, ACC, STG, PROD environments available and accessible
+        \item Montova Team availability for configuration and testing
+        \item Customer coordination for migration scheduling
+        \item Access to current Tickstar documentation and configurations
+    \end{itemize}
+    
+    \item \textbf{Information Required:}
+    \begin{itemize}
+        \item Complete inventory of current Tickstar integrations
+        \item All existing Montova CSN to Tickstar mappings
+        \item Customer migration priorities and complexity assessments
+    \end{itemize}
+    
+    \item \textbf{Regulatory/Standards:}
+    \begin{itemize}
+        \item Compliance with Peppol Phase 4 standards
+        \item Official Peppol Test Network certification requirements
+    \end{itemize}
+\end{itemize}
+
+\subsection*{Risks and Mitigation}
+
+\begin{itemize}
+    \item \textbf{Risk:} Delays in Peppol Test Network validation
+    \begin{itemize}
+        \item \textit{Mitigation:} Early engagement with test network, parallel preparation of test scenarios
+    \end{itemize}
+    
+    \item \textbf{Risk:} Customer migration complexity higher than expected
+    \begin{itemize}
+        \item \textit{Mitigation:} Phased migration approach (low $\rightarrow$ medium $\rightarrow$ high complexity), thorough analysis in Phase 1
+    \end{itemize}
+    
+    \item \textbf{Risk:} Integration issues between Phase4 and Montova platform
+    \begin{itemize}
+        \item \textit{Mitigation:} Early POC phases (Phases 4-5), extensive testing in DEV before ACC/STG deployment
+    \end{itemize}
+    
+    \item \textbf{Risk:} Certificate management and security configuration challenges
+    \begin{itemize}
+        \item \textit{Mitigation:} Early setup in Phase 2-3, involvement of Infrastructure Team, security review
+    \end{itemize}
+    
+    \item \textbf{Risk:} Resource availability conflicts
+    \begin{itemize}
+        \item \textit{Mitigation:} Clear resource allocation, regular team coordination, buffer time in estimates
+    \end{itemize}
+    
+    \item \textbf{Risk:} Tickstar decommissioning dependencies
+    \begin{itemize}
+        \item \textit{Mitigation:} Complete migration validation before decommissioning, rollback plan available
+    \end{itemize}
+\end{itemize}
+
+\newpage
+
+% ==========================================
+% 7. EXPECTED BENEFITS
+% ==========================================
+\section*{Expected Benefits}
+\addcontentsline{toc}{section}{Expected Benefits}
+
+\subsection*{Business Impact}
+
+\begin{itemize}
+    \item \textbf{Cost Savings:}
+    \begin{itemize}
+        \item Elimination of Tickstar subscription and usage costs
+        \item Reduced external dependency fees
+        \item Lower operational overhead through integrated solution
+    \end{itemize}
+    
+    \item \textbf{Operational Efficiency:}
+    \begin{itemize}
+        \item Fewer manual tasks in Peppol document processing
+        \item Automated AP/SMP lifecycle management
+        \item Streamlined configuration through MyMontova UI
+    \end{itemize}
+    
+    \item \textbf{Performance Improvements:}
+    \begin{itemize}
+        \item Faster document processing through direct integration
+        \item Reduced latency by eliminating external service calls
+        \item Better control over message routing and queuing
+    \end{itemize}
+    
+    \item \textbf{Quality and Reliability:}
+    \begin{itemize}
+        \item Fewer errors through integrated validation and monitoring
+        \item Better error handling and retry mechanisms
+        \item Comprehensive logging and correlation tracking
+    \end{itemize}
+    
+    \item \textbf{Compliance and Audit Readiness:}
+    \begin{itemize}
+        \item Full compliance with Peppol Phase 4 standards
+        \item Official Test Network certification
+        \item Complete audit trail and evidence storage
+        \item Regulatory compliance for document exchange
+    \end{itemize}
+    
+    \item \textbf{Strategic Advantage:}
+    \begin{itemize}
+        \item Full control over Peppol infrastructure
+        \item Ability to customize and extend functionality
+        \item Foundation for future Peppol enhancements
+        \item Better partner integration capabilities
+        \item Reduced vendor lock-in
+    \end{itemize}
+    
+    \item \textbf{Technical Benefits:}
+    \begin{itemize}
+        \item Integrated solution within Montova platform
+        \item Better monitoring and observability
+        \item Improved testing capabilities
+        \item Enhanced configuration management
+    \end{itemize}
+\end{itemize}
+
+\newpage
+
+% ==========================================
+% 8. VISUAL ROADMAP
+% ==========================================
+\section*{Visual Roadmap}
+\addcontentsline{toc}{section}{Visual Roadmap}
+
+\begin{longtable}{p{4cm}cp{8cm}}
+\toprule
+\textbf{Phase} & \textbf{Timeline} & \textbf{Target/Milestone} \\
+\midrule
+Phase 1: Analysis & Week 1 & Analysis Completed \\
+Phase 2: SMP Setup & Week 1-2 & SMP running in DEV \\
+Phase 3: AP Setup & Week 2-3 & AP operational in DEV \\
+Phase 4: Standalone POC & Week 3-4 & Working AP sending/receiving \\
+Phase 5: Reporting POC & Week 4-5 & Reporting engine functional \\
+Phase 6: Architecture Alignment & Week 5 & Configuration model defined \\
+Phase 7: Full Integration & Week 5-7 & Phase4 fully integrated in DEV \\
+Phase 8: Install in ACC & Week 7 & First internal environment ready \\
+Phase 9: Install in STG & Week 8 & STG environment ready \\
+Phase 10: Test Network Validation & Week 8-9 & Test certification passed \\
+Phase 11: Go-Live Preparation & Week 9 & Platform deployed in PROD \\
+Phase 12: Migration Phase 1 & Week 9-10 & First customer migrated \\
+Phase 13: Migration Phase 2+ & Week 10-12 & All customers migrated \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Timeline Overview}
+
+\textbf{January 2026:} Phases 1-7 (Analysis through Full Integration)\\
+\textbf{February 2026:} Phases 8-11 (ACC/STG deployment, Test Network validation, Go-Live prep)\\
+\textbf{March 2026:} Phases 12-13 (Customer migration and completion)
+
+\newpage
+
+% ==========================================
+% 9. FINAL RECOMMENDATION
+% ==========================================
+\section*{Final Recommendation}
+\addcontentsline{toc}{section}{Final Recommendation}
+
+Based on the comprehensive analysis and phased approach outlined in this proposal, we recommend proceeding with the Peppol Phase 4 integration project for the Montova Platform.
+
+\subsection*{Key Points}
+
+\begin{itemize}
+    \item \textbf{We can start on:} January 1, 2026
+    \item \textbf{Delivery is expected by:} March 31, 2026 (end of Q1 2026)
+    \item \textbf{Benefits are:}
+    \begin{itemize}
+        \item Elimination of Tickstar dependencies and associated costs
+        \item Full compliance with Peppol Phase 4 standards
+        \item Improved control, reliability, and operational efficiency
+        \item Foundation for future Peppol enhancements
+    \end{itemize}
+    \item \textbf{We require approval to proceed} with resource allocation and project kickoff
+\end{itemize}
+
+\subsection*{Next Steps}
+
+Upon approval:
+\begin{enumerate}
+    \item Project kickoff meeting scheduled
+    \item Phase 1 (Analysis) begins immediately
+    \item Regular progress updates provided
+    \item Milestone reviews at each phase completion
+\end{enumerate}
+
+\vspace{2em}
+
+\noindent\textbf{Contact for Approval or Questions:}\\
+Rolf Dobbelaere\\
+Development \& Product Team, Montova\\
+rolf.dobbelaere@brain2.com\\
++32 (0)489 29 65 81
+
+\vspace{1em}
+
+\noindent\textbf{Proposal Validity:} This proposal is valid until December 25th, 2025.
+
+\end{document}
+

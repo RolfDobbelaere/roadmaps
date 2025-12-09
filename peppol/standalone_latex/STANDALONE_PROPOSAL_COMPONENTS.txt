@@ -1,0 +1,152 @@
+Here is a clear and practical way to describe a project roadmap for a CEO. This format works well because it stays high-level, visual, and business-oriented while still giving enough detail to show planning and confidence.
+
+---
+
+## **How to describe a project roadmap (CEO-friendly)**
+
+A CEO roadmap should answer 5 questions:
+
+1. **What are we doing?**
+2. **Why are we doing it?**
+3. **When does each part happen?**
+4. **What resources do we need?**
+5. **What outcomes or benefits will it bring?**
+
+To achieve that, your roadmap should contain the components below.
+
+---
+
+## **Essential components of a strong project roadmap**
+
+### **1. Executive Summary (very short)**
+
+A short paragraph that explains:
+
+* the goal
+* the problem it solves
+* the expected outcome
+* the timeline in one sentence
+
+Example:
+“We will implement Peppol Phase 4 to ensure compliance, reduce manual finance work and support future integrations. The roadmap covers 4 phases over 6 months, with delivery planned for October.”
+
+---
+
+### **2. Project Objectives**
+
+List the core objectives in a simple way:
+
+* Compliance
+* Automation
+* Cost reduction
+* Improved reliability
+* Better partner integrations
+
+This makes the roadmap “why” extremely clear.
+
+---
+
+### **3. Scope Overview**
+
+High-level description of what is included:
+
+* Main features or modules
+* Integrations
+* External dependencies
+* Any exclusions (so expectations stay clear)
+
+---
+
+### **4. Phased Timeline**
+
+This is the core of your roadmap.
+Break the work into **phases** or **tracks**, for example:
+
+**Phase 1: Analysis and Requirements (2 weeks)**
+**Phase 2: Technical Design + Architecture (3 weeks)**
+**Phase 3: Development (6 weeks)**
+**Phase 4: Testing + Validation (4 weeks)**
+**Phase 5: Deployment + Training (2 weeks)**
+
+For each phase include:
+
+* Start date
+* End date
+* Milestones
+* Deliverables
+
+This gives your CEO a direct sense of progress and impact.
+
+---
+
+### **5. Estimates (Effort + Duration)**
+
+Provide:
+
+* estimated man-days
+* team members needed
+* total duration
+* earliest possible start date
+* earliest possible delivery date
+
+This helps answer the question:
+**“When can we start and when will we be finished?”**
+
+---
+
+### **6. Dependencies + Risks**
+
+Important at CEO level:
+
+* external providers
+* waiting for information
+* regulatory deadlines
+* system limitations
+* risk of delay and mitigation
+
+This shows you have thought things through.
+
+---
+
+### **7. Expected Benefits**
+
+Translate all technical work into business impact:
+
+* cost savings
+* fewer manual tasks
+* faster processing
+* fewer errors
+* compliance or audit readiness
+* strategic advantage
+
+CEOs need to understand **why it matters for the business**, not just what you will build.
+
+---
+
+### **8. Visual Roadmap**
+
+A simple horizontal timeline or Gantt-style bar is extremely effective.
+Even a basic layout is enough:
+
+| Phase    | Duration | Target             |
+| -------- | -------- | ------------------ |
+| Analysis | Feb      | Requirements ready |
+| Dev      | Mar–Apr  | Feature complete   |
+| Test     | May      | Approved           |
+| Deploy   | June     | Go live            |
+
+A CEO will immediately understand this.
+
+---
+
+### **9. Final Recommendation**
+
+End with a short, strong conclusion:
+
+* “We can start on X.”
+* “Delivery is expected by Y.”
+* “Benefits are A, B and C.”
+* “We require approval to proceed.”
+
+This frames the roadmap as a clear decision point.
+
